@@ -1,7 +1,7 @@
 {
   "files": {
-    "main.css": "/React-learning-site/static/css/main.bc0fea68.css",
-    "main.js": "/React-learning-site/static/js/main.30bbf5da.js",
+    "main.css": "/React-learning-site/static/css/main.c98e7105.css",
+    "main.js": "/React-learning-site/static/js/main.72d89ff9.js",
     "static/js/996.e8f53b6b.chunk.js": "/React-learning-site/static/js/996.e8f53b6b.chunk.js",
     "static/js/993.60e28a89.chunk.js": "/React-learning-site/static/js/993.60e28a89.chunk.js",
     "static/js/138.e7a2836b.chunk.js": "/React-learning-site/static/js/138.e7a2836b.chunk.js",
@@ -10,7 +10,7 @@
     "index.html": "/React-learning-site/index.html"
   },
   "entrypoints": [
-    "static/css/main.bc0fea68.css",
-    "static/js/main.30bbf5da.js"
+    "static/css/main.c98e7105.css",
+    "static/js/main.72d89ff9.js"
   ]
 }

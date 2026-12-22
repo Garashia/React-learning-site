@@ -30,4 +30,9 @@ useLocalStorageのように状態を使う処理を関数に分離できます�
 
 ## 実験
 テーマを切替え、カード2枚が同じテーマになること、各カードのローカルメモは独立していることを確認。Hookの戻り値にリセット関数を足す。Contextを使わずpropsで渡す場合も考えてみよう。
+
+> [!ANSWER]
+>
+> 2枚のカードは同じ Context のテーマを参照しますが、各カードのカスタムHook呼び出しは別々の state を持ちます。Hook の返り値を例えば `[value, setValue, () => setValue(initialValue)]` にすれば初期値へ戻す操作を追加できます。
+
 参考：[状態の共有](https://react.dev/learn/sharing-state-between-components)、[Context](https://react.dev/learn/passing-data-deeply-with-context)、[カスタムHook](https://react.dev/learn/reusing-logic-with-custom-hooks)

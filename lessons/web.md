@@ -72,6 +72,14 @@ python -m http.server 8000
 - スクリプトのパスを間違え、エラー箇所を Network で探す。
 - 2ずつ加算し、数値を赤くする。HTML を固定したまま JS と CSS を変えて確認する。
 
-答え：count += 2、CSS に #output { color: red; }。パスエラーなら HTML の src とファイル名を一致させる。
+> [!ANSWER]
+>
+> - HTMLの id だけを result に変えると、JS の `querySelector('#output')` は null を返します。クリック時に null.textContent へ代入して例外になります。
+> - src のパスを間違えると該当JSファイルの取得が失敗し、イベント登録が行われません。Network でリクエストのURLと結果を確認し、ファイル名を戻します。
+> - 2ずつ加算するには `count += 2`。CSS に次を追加します。
+>
+> ```css
+> #output { color: red; }
+> ```
 
 参考：[MDN script 要素](https://developer.mozilla.org/ja/docs/Web/HTML/Reference/Elements/script)・[JavaScript modules](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Modules)

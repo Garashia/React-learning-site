@@ -34,4 +34,16 @@ setAgents(prev => prev.map(a => a.id === id ? {...a, mode: 'seek'} : a));
 - setter直後の古い値、keyの誤り、Effectの無限ループ、HTTPエラーの理由を説明できるか。
 - 既存言語の設計知識は活かしつつ、React固有の実行モデルと混同していないか。
 
+> [!ANSWER]
+>
+> 発展問題の実装例：速度を変更する際は変更対象の ID だけを更新します。数値が有限で0以上であることを事前に検証します。
+>
+> ```js
+> setAgents(prev => prev.map(a =>
+>   a.id === id ? { ...a, speed: validatedSpeed } : a
+> ));
+> ```
+>
+> ソートは `[...agents].sort(...)` のようにコピーして行います。JSON インポートでは parse の例外、配列かどうか、各項目の型・値・ID重複を検査します。状態と表示・外部ファイル形式を分けて設計しましょう。
+
 参考：[Thinking in React](https://react.dev/learn/thinking-in-react)、[localStorage](https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage)

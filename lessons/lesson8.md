@@ -25,4 +25,9 @@ useMemoは副作用を実行するためのHookではない。キャッシュに
 
 ## 実験
 エディタで検索とUIに無関係なカウンターを押し、ConsoleのList renderログを比較。useMemoを通常のfilterに置き換えた場合、毎回新しく配列ができることを確認。useCallbackを外して同様に比較。StrictModeの開発時ログは実運用の計測と区別する。
+
+> [!ANSWER]
+>
+> memo 化した List に同じ props が渡れば、親の無関係な state 更新時に List の再レンダーを省けることがあります。通常の filter は配列を毎レンダー作り、useCallback を外した関数も通常は新しい参照になるため、memo の効果が損なわれます。まず Console を比較してから必要な箇所だけ最適化します。
+
 参考：[memo](https://react.dev/reference/react/memo)、[useMemo](https://react.dev/reference/react/useMemo)、[useCallback](https://react.dev/reference/react/useCallback)
