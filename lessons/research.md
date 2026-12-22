@@ -37,3 +37,13 @@
 - Invalid hook call → 呼び出し位置、Reactの重複・バージョン確認（5章・14章）
 - 直接URLを開くと404 → 11章
 - JSON/JSの代わりにHTMLが返る → 14章
+
+## 無料教材の演習設計を参考にした改善
+
+- [React公式 Learn のチャレンジ](https://react.dev/learn/keeping-components-pure) — 具体的な問題・変更すべき動作・初期コード・ヒント・解答を分離して提示。今回の教材でも演習画面単独で課題が理解できるようにしました。
+- [Full Stack Open](https://fullstackopen.com/en/part0/general_info) — プログラミング経験を前提に、アプリを段階的に変更する演習。完成済みのデモを眺めるだけでなく、小さく変更する課題にしました。
+- [The Odin Project: DOM Manipulation and Events](https://www.theodinproject.com/lessons/foundations-dom-manipulation-and-events) — 解説、学習項目、課題、知識確認を区別。解説と演習を切り替えても、目的が失われない導線を採用。
+- [University of Helsinki Python Programming MOOC](https://programming-25.mooc.fi/part-1/2-information-from-the-user/) — 実行例を明示して期待する出力を具体化。変更前と変更後の表示を比較し、自分で確認できるチェックリストにしました。
+- [freeCodeCamp curriculum](https://www.freecodecamp.org/news/freecodecamps-new-javascript-certification-is-now-live/) — 説明、実践、ラボ、確認を分けた構成。ここでは自動採点を導入せず、実行結果を見て手動で確認する方式です。
+
+これらは公開教材の構成を参考にした設計判断で、学習効果を比較測定した結果ではありません。課題とコードは本教材独自の例です。

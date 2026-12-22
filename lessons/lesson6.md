@@ -20,7 +20,9 @@ useParamsはURLの文字列パラメータを返すため、数値IDとは型を
 ## HashRouterとBrowserRouter
 BrowserRouterは通常のURLを変更しますが、直接そのURLを開いた時にサーバーがindex.htmlを返す設定が必要です。GitHub Pages のような静的ホストでは HashRouter が扱いやすい場合があります。# 以降は通常サーバーに送られません（ルート用に利用）。この教材もHashRouterです。
 
-## 実験
+## 発展・追加実験
+コード演習タブの課題を終えた後、次の実験にも挑戦できます。
+
 詳細と存在しないURLへのリンクを押し、戻る操作を試す。/agent/abc のときにエラーを表示するページを追加（ID検証）。外部リンクなら a を使用。
 
 > [!ANSWER]

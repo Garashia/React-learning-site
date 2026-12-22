@@ -41,7 +41,9 @@ const results = await Promise.all(ids.map(id => loadItem(id)));
 
 forEach(async ...) はコールバックのPromiseを待たず終了します。順番が必要なら for...of、全件を待つなら Promise.all（失敗時はreject、他の処理自体を自動キャンセルしない）。
 
-## 実験
+## 発展・追加実験
+コード演習タブの課題を終えた後、次の実験にも挑戦できます。
+
 エディタは外部API不要の模擬通信です。成功・失敗・実行中のログを確認。待ち時間中も別ボタンを押せることを観察してください。実際の fetch と区別し、上記 load をローカル HTTP サーバーで試すには data.json を用意します。
 
 > [!ANSWER]
