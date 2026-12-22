@@ -1,75 +1,17 @@
 export const lesson3 = {
-  id: 'lesson3',
-  title: 'useEffect でデータ取得（fetch/ローディング/エラー）',
-  description: '外部APIからデータを取得し、ローディングとエラーを扱う基本パターンを学びます。',
-  files: {
-    '/App.js': {
-      code: `import React from 'react';
-
-export default function App() {
-  return (
-    <div style={{ fontFamily: 'sans-serif', padding: 16 }}>
-      <h1>Lesson 3: 記事の取得</h1>
-      <Posts />
-    </div>
-  );
-}
-
-function Posts() {
-  const [posts, setPosts] = React.useState([]);
-  const [loading, setLoading] = React.useState(false);
-  const [error, setError] = React.useState(null);
-
-  React.useEffect(() => {
-    let active = true;
-    setLoading(true);
-    fetch('https://jsonplaceholder.typicode.com/posts?_limit=5')
-      .then(r => r.ok ? r.json() : Promise.reject(r))
-      .then(data => { if (active) setPosts(data); })
-      .catch(err => { if (active) setError(err); })
-      .finally(() => { if (active) setLoading(false); });
-    return () => { active = false; };
-  }, []);
-
-  if (loading) return <p>読み込み中...</p>;
-  if (error) return <p role="alert">エラーが発生しました</p>;
-  return (
-    <ul>
-      {posts.map(p => (
-        <li key={p.id}>
-          <strong>{p.title}</strong>
-          <div style={{ color: '#555' }}>{p.body}</div>
-        </li>
-      ))}
-    </ul>
-  );
-}
-`
+  "files": {
+    "/App.js": {
+      "code": "import React, { useEffect, useState } from 'react';\nexport default function App() {\n  const [request, setRequest] = useState({name:'A', seq:0});\n  const [result, setResult] = useState({status:'loading', text:''});\n  const choose = name => setRequest(r => ({name,seq:r.seq+1}));\n  useEffect(() => {\n    let active = true;\n    setResult({status:'loading',text:''});\n    console.log('setup', request.name);\n    const timer = setTimeout(() => {\n      if (!active) return;\n      setResult(request.name === '失敗'\n        ? {status:'error',text:'模擬通信に失敗'}\n        : {status:'success',text:request.name+' のデータ'});\n    }, request.name === 'A' ? 1600 : 300);\n    return () => {\n      active = false;\n      clearTimeout(timer);\n      console.log('cleanup',request.name);\n    };\n  }, [request]);\n  return <>\n    <h1>競合とキャンセル</h1>\n    {['A','B','失敗'].map(x => <button key={x} onClick={() => choose(x)}>{x}</button>)}\n    <button onClick={() => choose(request.name)}>再試行</button>\n    <p>要求: {request.name}</p>\n    <p role=\"status\">{result.status === 'loading' ? '読み込み中…' : result.text}</p>\n  </>;\n}"
     },
-    '/index.js': {
-      code: `import React from 'react';
-import { createRoot } from 'react-dom/client';
-import App from './App';
-
-const root = createRoot(document.getElementById('root'));
-root.render(<App />);
-`
+    "/index.js": {
+      "code": "import React from 'react';\nimport { createRoot } from 'react-dom/client';\nimport App from './App';\nimport './styles.css';\ncreateRoot(document.getElementById('root')).render(<React.StrictMode><App /></React.StrictMode>);"
     },
-    '/index.html': {
-      code: `<!DOCTYPE html>
-<html>
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Lesson 3</title>
-  </head>
-  <body>
-    <div id="root"></div>
-  </body>
-</html>
-`
+    "/public/index.html": {
+      "code": "<!doctype html>\n<html lang=\"ja\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>演習</title></head><body><div id=\"root\"></div></body></html>"
+    },
+    "/styles.css": {
+      "code": "body { font: 16px/1.7 system-ui, sans-serif; padding: 16px; color: #213047; } button,input,select { font: inherit; margin: 4px; } button { cursor: pointer; } pre { white-space: pre-wrap; }"
     }
   }
 };
-
-
+export default lesson3;

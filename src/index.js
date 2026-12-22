@@ -8,7 +8,7 @@ import reportWebVitals from './reportWebVitals';
 const root = ReactDOM.createRoot(document.getElementById('root'));
 root.render(
   <React.StrictMode>
-    {/* basename を追加。package.json の homepage 設定を自動で読み取ります */}
+    {/* GitHub Pages の静的ホスティングに合わせて HashRouter を使用します */}
     <HashRouter>
       <App />
     </HashRouter>

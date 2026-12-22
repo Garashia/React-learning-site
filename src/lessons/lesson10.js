@@ -1,55 +1,17 @@
 export const lesson10 = {
-  id: 'lesson10',
-  title: '総合ミニ課題：メモアプリ',
-  description: 'フォーム/リスト/検索/永続化を組み合わせて小さなアプリを完成させます。',
-  files: {
-    '/App.js': { code: `import React from 'react';
-
-function useLocalStorage(key, initialValue){
-  const [value, setValue] = React.useState(()=>{
-    const raw = localStorage.getItem(key);
-    return raw!=null? JSON.parse(raw) : initialValue;
-  });
-  React.useEffect(()=>{ localStorage.setItem(key, JSON.stringify(value)); },[key, value]);
-  return [value, setValue];
-}
-
-export default function App(){
-  const [memos, setMemos] = useLocalStorage('memos', []);
-  const [text, setText] = React.useState('');
-  const [q, setQ] = React.useState('');
-  const add = (e)=>{ e.preventDefault(); if(!text.trim()) return; setMemos(ms=>[{ id:Date.now(), body:text.trim() }, ...ms]); setText(''); };
-  const filtered = React.useMemo(()=> memos.filter(m=> m.body.includes(q)), [memos, q]);
-  return (
-    <div style={{ fontFamily:'sans-serif', padding:16 }}>
-      <h1>Lesson 10: メモアプリ</h1>
-      <form onSubmit={add} style={{ display:'grid', gap:8, maxWidth:480 }}>
-        <textarea value={text} onChange={e=>setText(e.target.value)} placeholder="メモを書く" />
-        <button>追加</button>
-      </form>
-      <div style={{ marginTop:12 }}>
-        <input value={q} onChange={e=>setQ(e.target.value)} placeholder="検索" />
-      </div>
-      <ul>
-        {filtered.map(m => <li key={m.id}>{m.body}</li>)}
-      </ul>
-    </div>
-  );
-}
-` },
-    '/index.js': { code: `import React from 'react';
-import { createRoot } from 'react-dom/client';
-import App from './App';
-const root = createRoot(document.getElementById('root'));
-root.render(<App />);
-` },
-    '/index.html': { code: `<!DOCTYPE html>
-<html><head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Lesson 10</title></head><body><div id="root"></div></body></html>` }
+  "files": {
+    "/App.js": {
+      "code": "import React, { useState, useEffect } from 'react';\nconst storageKey = 'react-course-npc-v1';\nfunction valid(a) {\n  return a && typeof a.id === 'string' && typeof a.name === 'string' &&\n    a.name.trim() && ['wander','seek','flee'].includes(a.mode) &&\n    Number.isFinite(a.speed) && a.speed >= 0;\n}\nfunction readAgents() {\n  try {\n    const data = JSON.parse(localStorage.getItem(storageKey) || '[]');\n    if (!Array.isArray(data)) return [];\n    const seen = new Set();\n    return data.filter(a => {\n      if (!valid(a) || seen.has(a.id)) return false;\n      seen.add(a.id); return true;\n    });\n  } catch { return []; }\n}\nfunction AgentForm({onAdd}) {\n  const [name,setName] = useState('');\n  const [speed,setSpeed] = useState('2');\n  const [error,setError] = useState('');\n  function submit(e) {\n    e.preventDefault();\n    const n = Number(speed);\n    if (!name.trim() || !speed.trim() || !Number.isFinite(n) || n < 0) {\n      setError('名前と0以上の速度を入力してください'); return;\n    }\n    onAdd({id:crypto.randomUUID(),name:name.trim(),speed:n,mode:'wander'});\n    setName(''); setError('');\n  }\n  return <form onSubmit={submit} noValidate>\n    <label>名前 <input value={name} onChange={e=>setName(e.target.value)} /></label>\n    <label>速度 <input type=\"number\" step=\"any\" value={speed} onChange={e=>setSpeed(e.target.value)} /></label>\n    <button>追加</button>{error && <p role=\"alert\">{error}</p>}\n  </form>;\n}\nexport default function App() {\n  const [agents,setAgents] = useState(readAgents);\n  const [query,setQuery] = useState('');\n  const [selectedId,setSelectedId] = useState(null);\n  const [storageError,setStorageError] = useState('');\n  const [copyStatus,setCopyStatus] = useState('');\n  useEffect(()=>{\n    try {localStorage.setItem(storageKey,JSON.stringify(agents)); setStorageError('');}\n    catch {setStorageError('保存できません（ブラウザの制限など）');}\n  },[agents]);\n  const visible = agents.filter(a=>a.name.includes(query));\n  const selected = agents.find(a=>a.id===selectedId);\n  async function copy() {\n    try {await navigator.clipboard.writeText(JSON.stringify(agents,null,2));setCopyStatus('コピーしました');}\n    catch {setCopyStatus('コピーできません。下のJSONを選択してください。');}\n  }\n  return <>\n    <h1>NPC行動設定エディタ</h1>\n    <AgentForm onAdd={a=>{setAgents(prev=>[...prev,a]);setSelectedId(a.id);}} />\n    <label>検索 <input value={query} onChange={e=>setQuery(e.target.value)} /></label>\n    <p>{visible.length} / {agents.length}件</p>\n    <ul>{visible.map(a=><li key={a.id}>\n      <button onClick={()=>setSelectedId(a.id)}>{a.name}</button>\n      <label>モード <select value={a.mode} onChange={e=>{\n        const mode=e.target.value;\n        setAgents(prev=>prev.map(x=>x.id===a.id?{...x,mode}:x));\n      }}>{['wander','seek','flee'].map(m=><option key={m}>{m}</option>)}</select></label>\n      <button onClick={()=>setAgents(prev=>prev.filter(x=>x.id!==a.id))}>削除</button>\n    </li>)}</ul>\n    <h2>選択データ</h2><pre>{selected?JSON.stringify(selected,null,2):'未選択'}</pre>\n    <h2>全設定JSON</h2><button onClick={copy}>JSONコピー</button>\n    <p role=\"status\">{copyStatus || storageError || '保存済み（ブラウザ内）'}</p>\n    <pre>{JSON.stringify(agents,null,2)}</pre>\n  </>;\n}"
+    },
+    "/index.js": {
+      "code": "import React from 'react';\nimport { createRoot } from 'react-dom/client';\nimport App from './App';\nimport './styles.css';\ncreateRoot(document.getElementById('root')).render(<React.StrictMode><App /></React.StrictMode>);"
+    },
+    "/public/index.html": {
+      "code": "<!doctype html>\n<html lang=\"ja\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>演習</title></head><body><div id=\"root\"></div></body></html>"
+    },
+    "/styles.css": {
+      "code": "body { font: 16px/1.7 system-ui, sans-serif; padding: 16px; color: #213047; } button,input,select { font: inherit; margin: 4px; } button { cursor: pointer; } pre { white-space: pre-wrap; }"
+    }
   }
 };
-
-
-
-
-
+export default lesson10;

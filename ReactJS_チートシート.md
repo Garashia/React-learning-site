@@ -1,3 +1,14 @@
+# React.js チートシート — C++ / C# / Python 経験者向け（補足）
+
+**Webが初めての場合は[新しい全15章の教材](https://garashia.github.io/React-learning-site/)のWeb・JavaScript・非同期処理・JSXから進めてください。** 以下の既存チートシートは追加トピックのリファレンスです（旧版を含むため注意）。
+
+- state はレンダー時点のスナップショット。setterは現在の変数を更新する代入でもPromiseでもありません。
+- useEffectは外部システムとの同期のため。空依存配列でも開発時StrictModeの追加setup/cleanupがあるため「必ず1回」と考えない。
+- Create React Appは新規向けに非推奨。新規ローカル演習はViteを利用する手順を14章に掲載。
+- [HTMLからJSを読み込む](public/lessons/web.md) / [JSの違い](public/lessons/js.md) / [非同期](public/lessons/async.md) / [state](public/lessons/lesson1.md) / [Effect](public/lessons/lesson3.md) / [つまずき調査](public/lessons/research.md)
+
+---
+
 ## React.js チートシート（C++/C#/Python 経験者向け・コード多め）
 
 このチートシートは、静的型言語（C++/C#）や動的スクリプト言語（Python）の経験者が、React（主に関数コンポーネント＋Hooks）を最短で実務投入できるようにまとめています。TypeScriptの補足も適宜付記します。

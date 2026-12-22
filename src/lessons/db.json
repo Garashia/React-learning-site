@@ -1,84 +1,152 @@
 [
   {
+    "id": "web",
+    "slug": "web",
+    "title": "ブラウザはどうやって JS を実行する？",
+    "description": "HTML・CSS・DOM・script・HTTP の関係をゼロから追う。",
+    "group": "Webの土台",
+    "template": "vanilla",
+    "markdownUrl": "/lessons/web.md",
+    "module": "./web"
+  },
+  {
+    "id": "js",
+    "slug": "js",
+    "title": "JavaScript：知っている言語との違い",
+    "description": "型変換、参照、配列、分割代入、関数とクロージャ。",
+    "group": "Webの土台",
+    "template": "vanilla",
+    "markdownUrl": "/lessons/js.md",
+    "module": "./js"
+  },
+  {
+    "id": "async",
+    "slug": "async",
+    "title": "イベントループ・非同期処理・fetch",
+    "description": "main ループとの違い、Promise、await、HTTP エラー。",
+    "group": "Webの土台",
+    "template": "vanilla",
+    "markdownUrl": "/lessons/async.md",
+    "module": "./async"
+  },
+  {
+    "id": "jsx",
+    "slug": "jsx",
+    "title": "HTMLからReactへ：JSX・コンポーネント・props",
+    "description": "DOM操作と宣言的UIを同じ例で比較。",
+    "group": "Reactの基礎",
+    "template": "react",
+    "markdownUrl": "/lessons/jsx.md",
+    "module": "./jsx"
+  },
+  {
     "id": "lesson1",
     "slug": "lesson1",
-    "title": "useState でカウンターを作る",
-    "description": "ボタンをクリックしてカウントアップする基本のコンポーネントを作ってみましょう。",
+    "title": "state と再レンダー：カウンター",
+    "description": "ローカル変数、スナップショット、関数型更新。",
+    "group": "Reactの基礎",
+    "template": "react",
     "markdownUrl": "/lessons/lesson1.md",
     "module": "./lesson1"
   },
   {
     "id": "lesson2",
     "slug": "lesson2",
-    "title": "フォーム入力と制御コンポーネント",
-    "description": "input の値を state で管理し、入力値を表示・送信する基本を学びます。",
+    "title": "イベント・フォーム・入力値",
+    "description": "制御コンポーネントと送信、文字列から数値への変換。",
+    "group": "Reactの基礎",
+    "template": "react",
     "markdownUrl": "/lessons/lesson2.md",
     "module": "./lesson2"
   },
   {
-    "id": "lesson3",
-    "slug": "lesson3",
-    "title": "useEffect でデータ取得（fetch/ローディング/エラー）",
-    "description": "外部APIからの取得・ローディング・エラー処理の基本を学びます。",
-    "markdownUrl": "/lessons/lesson3.md",
-    "module": "./lesson3"
-  },
-  {
     "id": "lesson4",
     "slug": "lesson4",
-    "title": "リストと key / 条件分岐",
-    "description": "配列の描画と key、条件表示の基本パターンを学びます。",
+    "title": "配列・key・イミュータブル更新",
+    "description": "追加、削除、変更、絞り込みと同一性。",
+    "group": "Reactの基礎",
+    "template": "react",
     "markdownUrl": "/lessons/lesson4.md",
     "module": "./lesson4"
   },
   {
+    "id": "lesson3",
+    "slug": "lesson3",
+    "title": "useEffect：外部との同期",
+    "description": "依存配列、クリーンアップ、競合、StrictMode。",
+    "group": "Reactの基礎",
+    "template": "react",
+    "markdownUrl": "/lessons/lesson3.md",
+    "module": "./lesson3"
+  },
+  {
+    "id": "lesson9",
+    "slug": "lesson9",
+    "title": "useReducer：状態遷移を設計する",
+    "description": "FSMと比較して状態とイベントを分離する。",
+    "group": "アプリ設計",
+    "template": "react",
+    "markdownUrl": "/lessons/lesson9.md",
+    "module": "./lesson9"
+  },
+  {
     "id": "lesson5",
     "slug": "lesson5",
-    "title": "コンテキストとカスタムフック",
-    "description": "状態共有とロジック再利用（カスタムフック）を学びます。",
+    "title": "props・Context・カスタムHook",
+    "description": "状態を置く場所と再利用するロジックを見直す。",
+    "group": "アプリ設計",
+    "template": "react",
     "markdownUrl": "/lessons/lesson5.md",
     "module": "./lesson5"
   },
   {
     "id": "lesson6",
     "slug": "lesson6",
-    "title": "ルーティング入門（React Router）",
-    "description": "ページ遷移とURLパラメータの基本を学びます。",
+    "title": "ルーティングとURL",
+    "description": "SPA、HashRouter、URLパラメータ、404。",
+    "group": "アプリ設計",
+    "template": "react",
     "markdownUrl": "/lessons/lesson6.md",
     "module": "./lesson6"
   },
   {
     "id": "lesson7",
     "slug": "lesson7",
-    "title": "エラーバウンダリ",
-    "description": "子の例外を捕捉しUI崩壊を防ぐ。設計意図と使い所を学ぶ。",
+    "title": "エラー処理とError Boundary",
+    "description": "描画時の例外とイベント・通信例外の違い。",
+    "group": "アプリ設計",
+    "template": "react",
     "markdownUrl": "/lessons/lesson7.md",
     "module": "./lesson7"
   },
   {
     "id": "lesson8",
     "slug": "lesson8",
-    "title": "パフォーマンス最適化（memo/useMemo/useCallback）",
-    "description": "再レンダリング抑制と計算メモ化、関数参照の安定化。",
+    "title": "レンダー・参照・パフォーマンス",
+    "description": "memo、useMemo、useCallbackを必要なときだけ使う。",
+    "group": "アプリ設計",
+    "template": "react",
     "markdownUrl": "/lessons/lesson8.md",
     "module": "./lesson8"
   },
   {
-    "id": "lesson9",
-    "slug": "lesson9",
-    "title": "useReducer で状態管理入門",
-    "description": "reducer/dispatch で複雑な状態遷移を整理する。",
-    "markdownUrl": "/lessons/lesson9.md",
-    "module": "./lesson9"
+    "id": "toolchain",
+    "slug": "toolchain",
+    "title": "ローカル開発：Node.js・npm・Vite",
+    "description": "実ファイルから開発サーバー、ビルド、公開まで。",
+    "group": "実践",
+    "template": "react",
+    "markdownUrl": "/lessons/toolchain.md",
+    "module": "./toolchain"
   },
   {
     "id": "lesson10",
     "slug": "lesson10",
-    "title": "総合ミニ課題：メモアプリ",
-    "description": "フォーム/リスト/検索/永続化を組み合わせる仕上げ課題。",
+    "title": "総合演習：NPC行動設定エディタ",
+    "description": "UIの状態とシミュレーション用データの境界を設計する。",
+    "group": "実践",
+    "template": "react",
     "markdownUrl": "/lessons/lesson10.md",
     "module": "./lesson10"
   }
 ]
-
-

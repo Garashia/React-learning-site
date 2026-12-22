@@ -1,83 +1,29 @@
-# React 学習サイト
+# React入門 — C++・Python経験者向け
+HTMLがJavaScriptを読み込む仕組みから、Reactの宣言的UI・状態管理・実践までを学ぶ日本語教材です。全15章。各章に解説、動作するSandpack演習、実験課題、公式資料へのリンクがあります。
 
-このプロジェクトは、**入力しながら学べるReact学習サイト**です。ブラウザ上でコードを編集・実行しながら、Reactの基礎から実務で役立つパターンまで学習できます。
+公開サイト（masterのデプロイ状況に依存）：https://garashia.github.io/React-learning-site/
 
-## 開発について
+## ローカル起動
+- Node.js と npm を用意
+- npm ci（package-lock.json が存在する場合）
+- npm start
+- npm run build
+- npm test -- --watchAll=false
 
-このプロジェクトは [Cursor](https://cursor.sh/)（AIアシスタント付きエディタ）を使用して作成されました。
+現在のサイトは既存の Create React App (react-scripts 5) / React 19 / HashRouter / Sandpack 構成を維持しています。新規の学習用プロジェクトはViteを使う手順を「ローカル開発」章に掲載。CRAは新規プロジェクトでは非推奨です。
 
-## 技術スタック
+## 教材の構造
+- src/lessons/db.json：目次・順序・テンプレート
+- src/lessons/*.js：各章の実行用サンプル
+- public/lessons/*.md：章ごとの解説、演習、参考資料
+- public/lessons/research.md：掲示板事例と公式資料の照合
+- src/pages：学習画面、一覧、進捗
 
-- React 18
-- React Router
-- Sandpack (CodeSandbox)
-- Create React App で起動
+従来の lesson1〜lesson10 のURLは維持しています。学習の順序を変更し、Web/JS/非同期/JSX/ツールチェーンの5章を追加しました。進捗はブラウザのlocalStorageに保存します（他デバイスへは同期しません）。演習の編集内容は表示切替では保持されますが、章移動・再読み込み・初期化で失われます。Sandpackの動作には外部リソースへのアクセスが必要です。
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+## 学習画面
+- トップで分野別進捗、再開、検索、未学習の絞り込みが使えます。
+- 章では解説・コード演習・両方表示を切り替えられます。広い画面では解説と演習を左右に配置し、狭い画面では縦に並べます。
+- HTMLの章は最初にHTMLファイルを開きます。演習に入るまではSandpackを起動しません。
 
-## Available Scripts
-
-In the project directory, you can run:
-
-### `npm start`
-
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
-
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
-
-### `npm test`
-
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
-
-### `npm run build`
-
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
-
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
-
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
-
-### `npm run eject`
-
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
-
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
-
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
-
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+スマートフォンでは、演習のコード編集と実行結果を切り替える操作ボタンとファイル選択を表示します。編集内容は表示切替で保持されます。
