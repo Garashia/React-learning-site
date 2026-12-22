@@ -43,4 +43,9 @@ forEach(async ...) はコールバックのPromiseを待たず終了します。
 
 ## 実験
 エディタは外部API不要の模擬通信です。成功・失敗・実行中のログを確認。待ち時間中も別ボタンを押せることを観察してください。実際の fetch と区別し、上記 load をローカル HTTP サーバーで試すには data.json を用意します。
+
+> [!ANSWER]
+>
+> 模擬通信は開始 → 成功時はデータ取得、失敗時は模擬エラー → 終了となります。待ち時間中もクリックのイベントは処理できます。A・D・B・C の順になるのは、同期処理を終えた後に Promise のマイクロタスク、続いてタイマーのタスクが処理されるためです。
+
 参考：[MDN Fetch](https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch)、[Stack Overflow: async forEach の質問](https://stackoverflow.com/questions/54153347/how-does-array-foreach-handle-async-functions/54153428)

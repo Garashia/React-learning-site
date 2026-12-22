@@ -33,5 +33,10 @@ HTMLのformは既定で送信・ページ遷移します。JSで処理するな�
 - 数値の + と文字列の結合、チェックボックスは value ではなく checked。
 
 ## 実験
-空欄、負数、0、正の小数で送信。上限10を追加し、送信後に入力をクリアする（setSpeed('')）。Enterキーで送信できることも確かめる。
+空欄、負数、0、正の小数で送信。上限10を追加し、送信後に入力をクリアする。Enterキーで送信できることも確かめる。
+
+> [!ANSWER]
+>
+> 空欄・負数は拒否、0・正の小数は有効です。既存の判定に `n > 10` を追加し、保存が成功したときにだけ `setSpeed('')` を呼びます。form の onSubmit を使うので、Enterキーでも同じ処理が実行されます。
+
 参考：[React input](https://react.dev/reference/react-dom/components/input)、[フォーム](https://react.dev/reference/react-dom/components/form)

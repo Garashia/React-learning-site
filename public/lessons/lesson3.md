@@ -40,5 +40,10 @@ Effect関数そのものを async にするとPromiseを返し、cleanupの契�
 Effectの中で毎回新しいオブジェクトをsetし、そのオブジェクトを依存にするとループ。ESLintが指摘する依存を黙って削除するのではなく、Effectの責務を分ける。クロージャはそのレンダーの値を参照するため、タイマーで古いstateを読む場合は関数型更新を検討。
 
 ## 実験
-Aを押しすぐBを押す。Bの結果のみ残ることを確認。失敗ボタン→再試行。cleanupの clearTimeout を一時的に外して違いを考える（activeフラグも外せば古い結果が上書きし得る）。StrictModeでログを観察。
+Aを押しすぐBを押す。Bの結果のみ残ることを確認。失敗ボタン→再試行。cleanupの clearTimeout を一時的に外して違いを考える。StrictModeでログを観察。
+
+> [!ANSWER]
+>
+> A を開始して B を次に開始すると、前の Effect の cleanup が実行され、B の結果だけが画面に反映されます。clearTimeout を外しても active フラグが残っていれば古い結果の反映を防げますが、双方を外すと遅い A が後から B を上書きし得ます。StrictMode の開発時には setup と cleanup が追加で実行される場合があります。
+
 参考：[useEffect](https://react.dev/reference/react/useEffect)、[Effectは不要かも](https://react.dev/learn/you-might-not-need-an-effect)、[StrictMode](https://react.dev/reference/react/StrictMode)

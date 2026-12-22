@@ -26,5 +26,17 @@ dispatchは更新要求、reducerは純粋な関数。通信、Date.now、乱数
 C++の構造体を書き換えるつもりで state.mode = ... とすると、元のスナップショットまで変更してしまいます。新しいstateを返す。状態が少ないならuseStateで十分です。reducerは万能なグローバル状態ではなく、そのコンポーネントに属します。
 
 ## 実験
-Wander / Seek / Flee / Idle の切り替えと速度を試し、Idle時の表示速度を0にする（保存する速度とは別の派生値）。resetアクションを追加。reducerを直接呼んで元stateが変化していないことを確認。
+Wander / Seek / Flee / Idle の切り替えと速度を試し、Idle時の表示速度を0にする（保存する速度とは別の派生値）。resetアクションの動作を確認。reducerを直接呼んで元stateが変化していないことを確認。
+
+> [!ANSWER]
+>
+> Idle のときは保存した speed を上書きせず、表示用の値を導出します。
+>
+> ```js
+> const displaySpeed = state.mode === 'idle' ? 0 : state.speed;
+> dispatch({ type: 'reset' }); // reducer 側で初期状態を返す
+> ```
+>
+> reducer のテストでは更新前の state を残し、戻り値が期待どおりで、元の state が変わらないことを確認します。
+
 参考：[reducer](https://react.dev/learn/extracting-state-logic-into-a-reducer)、[useReducer](https://react.dev/reference/react/useReducer)

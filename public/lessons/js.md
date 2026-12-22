@@ -52,4 +52,11 @@ f は関数という値、f() は今すぐ実行した結果。コールバッ�
 3. map のアローに波括弧を付け、return を忘れるとどうなるか。
 4. const copy = {...nested} で内部プロパティを書き換えて、浅いコピーを確かめる。
 
+> [!ANSWER]
+>
+> 1. `'5' + 1` は文字列 '51' です。数値加算なら `Number('5') + 1`。
+> 2. a と b は同じオブジェクトを参照するため、a のプロパティを変更すると b からも同じ変更が見えます。const は再代入を制限するだけです。
+> 3. `map(a => { a.speed })` は明示的な return がないため、各要素が undefined になります。
+> 4. スプレッドは浅いコピーなので、ネストされたオブジェクトは同じ参照です。必要な階層もコピーします。
+
 参考：[MDN 等価比較](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Equality_comparisons_and_sameness)、[Truthy](https://developer.mozilla.org/en-US/docs/Glossary/Truthy)

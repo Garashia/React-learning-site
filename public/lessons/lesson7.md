@@ -21,4 +21,9 @@ React本体のError BoundaryにはクラスAPIを利用します。通常の関�
 
 ## 実験
 エラー発生ボタンで子の描画を失敗させ、親の見出しが残ることを確認。復帰ボタンでkeyを変えて境界と子を再生成。別のイベントエラーはハンドラで捕捉することを確認。BoundaryをApp全体に置いたら何が変わるか。
+
+> [!ANSWER]
+>
+> 子の描画エラーは祖先の Boundary が代替UIに切り替えます。key の変更で境界と子が再マウントされ、失敗stateも初期状態に戻ります。イベントのエラーは Boundary に捕捉されないので、ハンドラ内で処理します。App 全体を囲む場合は、エラーの影響範囲が広がり得ます。
+
 参考：[Component / Error Boundary](https://react.dev/reference/react/Component#catching-rendering-errors-with-an-error-boundary)

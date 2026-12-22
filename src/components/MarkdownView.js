@@ -1,4 +1,5 @@
-import { useEffect, useState } from 'react';
+import { Children, useEffect, useState } from 'react';
+import AnswerDisclosure from './AnswerDisclosure';
 import ReactMarkdown from 'react-markdown';
 
 export default function MarkdownView({src,hideFirstHeading=false,showContents=false}) {
@@ -25,7 +26,15 @@ export default function MarkdownView({src,hideFirstHeading=false,showContents=fa
     {showContents && headings.length>0 && <details className="contents" open><summary>この章の目次</summary><ol>{headings.map(h=><li key={h.id}><button onClick={()=>document.getElementById(h.id)?.scrollIntoView({block:'start'})}>{h.title}</button></li>)}</ol></details>}
     <ReactMarkdown components={{
     h2({node,children}){return <h2 id={'section-'+node.position.start.line}>{children}</h2>;},
-    pre({children}){return <CodeBlock>{children}</CodeBlock>;}
+    pre({children}){return <CodeBlock>{children}</CodeBlock>;},
+    blockquote({node,children}){
+      const first=node?.children?.find(child=>child.type==='element');
+      const marker=first?.tagName==='p' && first.children?.length===1 &&
+        first.children[0].type==='text' && first.children[0].value==='[!ANSWER]';
+      if(!marker)return <blockquote>{children}</blockquote>;
+      const blocks=Children.toArray(children).filter(child=>typeof child!=='string'||child.trim());
+      return <AnswerDisclosure>{blocks.slice(1)}</AnswerDisclosure>;
+    }
   }}>{content}</ReactMarkdown></article>;
 }
 function CodeBlock({children}) {

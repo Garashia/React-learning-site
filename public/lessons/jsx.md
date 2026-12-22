@@ -33,4 +33,18 @@ export default function App() {
 
 ## 実験
 カードを3枚に増やし、speed を文字列と数値で渡したときに typeof を表示して比較。name と speed を props で受け取るコンポーネントを新設してみましょう。propsなしで外部変数を直接変更する方式との違いを説明できれば合格。
+
+> [!ANSWER]
+>
+> ```jsx
+> function AgentCard({ name, speed }) {
+>   return <p>{name}: {speed} ({typeof speed})</p>;
+> }
+> // App の return 内
+> <AgentCard name="Boid C" speed={7} />
+> <AgentCard name="Boid D" speed="7" />
+> ```
+>
+> speed={7} は number、speed="7" は string。props で受け取ると、外部の可変変数に依存せずコンポーネントを再利用できます。
+
 参考：[JSX](https://react.dev/learn/writing-markup-with-jsx)、[props](https://react.dev/learn/passing-props-to-a-component)、[Rules of React](https://react.dev/reference/rules)

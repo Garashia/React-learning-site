@@ -45,4 +45,9 @@ ViteがJSX変換とパッケージ解決を担当。開発時の /src/main.jsx �
 - Sandpackでは依存や通信が外部サービスに依存します。動かなければローカルViteで再現。
 
 エディタのApp.js、index.js、public/index.htmlを見比べ、ローカルで同じUIを起動してください。
+
+> [!ANSWER]
+>
+> Vite では index.html が起点となり、module の script で src/main.jsx を読み込みます。main.jsx は createRoot で App を描画します。新規プロジェクトなら npm create vite@latest で React を選び、npm install・npm run dev で起動します。ビルド後は npm run preview で dist の内容を確認してください。
+
 参考：[Vite Getting Started](https://vite.dev/guide/)、[CRA非推奨化](https://ja.react.dev/blog/2025/02/14/sunsetting-create-react-app)、[React from scratch](https://react.dev/learn/build-a-react-app-from-scratch)

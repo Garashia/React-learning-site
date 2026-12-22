@@ -199,3 +199,12 @@ progress::-moz-progress-bar{background:var(--accent);border-radius:8px}
   .lesson-main{padding-left:9px;padding-right:9px}
   .view-switch button{font-size:11px}
 }
+
+/* Exercise solutions are intentionally present in the document but initially hidden. */
+.answer-disclosure{margin:20px 0 26px;border:1px solid #c9d9ce;border-radius:9px;overflow:hidden;background:#f3f7f1}
+.answer-toggle{display:flex;width:100%;align-items:center;justify-content:space-between;gap:12px;text-align:left;border:0;background:var(--soft);color:var(--accent-dark);padding:12px 16px;min-height:48px;font-size:14px;font-weight:750}
+.answer-toggle:hover{background:#dcebe0}
+.answer-toggle:focus-visible{outline-offset:-4px}
+.answer-body{padding:12px 17px 16px;border-top:1px solid #c9d9ce}
+.answer-body>p:first-child{margin-top:0}
+.answer-body>*:last-child{margin-bottom:0}

@@ -22,4 +22,9 @@ BrowserRouterは通常のURLを変更しますが、直接そのURLを開いた�
 
 ## 実験
 詳細と存在しないURLへのリンクを押し、戻る操作を試す。/agent/abc のときにエラーを表示するページを追加（ID検証）。外部リンクなら a を使用。
+
+> [!ANSWER]
+>
+> Detail で useParams() の id は文字列です。例えば数値IDだけを許可するには、Detail の返り値より前で `if (!/^\d+$/.test(id ?? '')) return <p>IDが不正です</p>;` と判定します。存在しないルートは path="*" で処理します。
+
 参考：[React Router](https://reactrouter.com/)、[HashRouter](https://reactrouter.com/api/declarative-routers/HashRouter)
