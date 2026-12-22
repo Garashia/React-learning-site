@@ -1,55 +1,44 @@
-# Lesson 3: useEffect でデータ取得（fetch/ローディング/エラー）
+# useEffect：外部との同期
 
-このレッスンでは外部APIからデータを取得し、ローディング表示とエラー処理を実装します。
+## useEffectは「更新処理のメインループ」ではない
+ReactのuseEffectは通信・タイマー・イベント購読など外部システムと同期するために使います。レンダーは純粋な計算、クリックに対応する処理はイベントハンドラ、外部状態との同期がEffect。計算できる値やクリックによる処理を何でもEffectに入れない。
 
-学習ポイント:
-- useEffect の基本（マウント時の副作用）
-- クリーンアップ/フラグでのアンマウント対策
-- ローディング・エラーの状態管理
 
-## スニペットA: 状態の用意
 ```jsx
-const [posts, setPosts] = React.useState([]);
-const [loading, setLoading] = React.useState(false);
-const [error, setError] = React.useState(null);
-```
-- データ/ローディング/エラーで責務を分離
-
-## スニペットB: useEffect とフェッチ
-```jsx
-React.useEffect(() => {
-  let active = true;
-  setLoading(true);
-  // 学習環境では外部API(JSONPlaceholder)を利用
-  fetch('https://jsonplaceholder.typicode.com/posts')
-    .then(r => r.ok ? r.json() : Promise.reject(r))
-    .then(d => active && setPosts(d))
-    .catch(e => active && setError(e))
-    .finally(() => active && setLoading(false));
-  return () => { active = false; };
+useEffect(() => {
+  const timer = setInterval(() => setCount(c => c + 1), 1000);
+  return () => clearInterval(timer);
 }, []);
 ```
-- `[]` でマウント時に一度だけ実行
-- `active` フラグでアンマウント後の `setState` を抑止
-- `r.ok` 判定でHTTPエラーも `.catch` に流す
 
-## スニペットC: 条件分岐レンダリング
+依存配列なしはコミット後ごと、[] は通常マウント時、[id] はidの変化時（初回含む）。設定の前に前回をcleanupし、アンマウント時もcleanup。開発時StrictModeでは最初に追加のsetup→cleanup→setupがあり、壊れた後始末を発見する。「[] は絶対に一度だけ」ではありません。
+
+## 非同期通信と競合
+
 ```jsx
-if (loading) return <p>Loading...</p>;
-if (error) return <p role="alert">Error</p>;
-return <ul>{posts.map(p => <li key={p.id}>{p.title}</li>)}</ul>;
+useEffect(() => {
+  const controller = new AbortController();
+  let active = true;
+  async function load() {
+    try {
+      const r = await fetch(url, { signal: controller.signal });
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      const data = await r.json();
+      if (active) setData(data);
+    } catch (e) {
+      if (active) setError(e.message);
+    }
+  }
+  load();
+  return () => { active = false; controller.abort(); };
+}, [url]);
 ```
-- ローディング/エラー/成功のUIを明確に分ける
 
-やってみよう:
-1. `/posts?_limit=10` に増やす
-2. 取得エラーを擬似的に発生させてUIを確認（URLをtypo等）
-3. 検索ボックスを追加し、クエリで再取得（依存配列の使い方）
+Effect関数そのものを async にするとPromiseを返し、cleanupの契約に合いません。内部関数をasyncにする。古い通信の結果が後から到着する競合を防ぐ。エディタでは通信の代わりにキャンセル可能なタイマーで再現するので外部API不要。
 
-注記:
-- 本番/社内では `/api/posts` のような自前エンドポイントに置き換える。
-- 外部API利用時はCORSやレート制限に注意。
+## つまずき
+Effectの中で毎回新しいオブジェクトをsetし、そのオブジェクトを依存にするとループ。ESLintが指摘する依存を黙って削除するのではなく、Effectの責務を分ける。クロージャはそのレンダーの値を参照するため、タイマーで古いstateを読む場合は関数型更新を検討。
 
-発展:
-- 再試行ボタンを設置して `fetch` を再実行
-- `AbortController` を使ってリクエスト中断（ページ遷移/再検索時）
+## 実験
+Aを押しすぐBを押す。Bの結果のみ残ることを確認。失敗ボタン→再試行。cleanupの clearTimeout を一時的に外して違いを考える（activeフラグも外せば古い結果が上書きし得る）。StrictModeでログを観察。
+参考：[useEffect](https://react.dev/reference/react/useEffect)、[Effectは不要かも](https://react.dev/learn/you-might-not-need-an-effect)、[StrictMode](https://react.dev/reference/react/StrictMode)

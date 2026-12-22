@@ -1,31 +1,30 @@
-# Lesson 9: useReducer で状態管理入門
+# useReducer：状態遷移を設計する
 
-複数の操作が絡むと `useState` だけでは煩雑。reducer で遷移を整理します。
+## FSMの知識を活かす
+ゲームAIでは現在のstateとイベントから次のstateを求めることがあります。useReducerも似た形で、reducer(state, action) → nextState を記述します。ただしゲームの物理更新ループではなく、UIが受け取るイベントに対する状態更新です。
 
-学習ポイント:
-- `reducer(state, action)` と `dispatch` の関係
-- 不変更新（スプレッド/配列操作）
-- アクション設計（`type` と `payload`）
 
-## スニペットA: reducer
-```jsx
-function reducer(state, action){
-  switch(action.type){
-    case 'add': return { ...state, todos: [...state.todos, action.todo] };
-    case 'toggle': return { ...state, todos: state.todos.map(t => t.id===action.id? { ...t, done:!t.done } : t) };
+```js
+function reducer(state, action) {
+  switch (action.type) {
+    case 'seek': return { ...state, mode: 'seek' };
+    case 'speed': return { ...state, speed: action.value };
     default: return state;
   }
 }
 ```
 
-## スニペットB: 使い方
+
 ```jsx
-const [state, dispatch] = React.useReducer(reducer, { todos: [] });
+const [state, dispatch] = useReducer(reducer, { mode: 'wander', speed: 2 });
+<button onClick={() => dispatch({ type: 'seek' })}>追跡</button>
 ```
 
-やってみよう:
-1. `remove` アクションを追加
-2. `edit` アクションでタイトルを編集
-3. `persist`：localStorageに保存（発展）
+dispatchは更新要求、reducerは純粋な関数。通信、Date.now、乱数、DOM書き換えなどをreducer内に入れません。IDはイベントハンドラで生成してactionに含める。関数を単体テストする際は初期stateとactionを与えれば戻り値を検証できます。
 
+## つまずき
+C++の構造体を書き換えるつもりで state.mode = ... とすると、元のスナップショットまで変更してしまいます。新しいstateを返す。状態が少ないならuseStateで十分です。reducerは万能なグローバル状態ではなく、そのコンポーネントに属します。
 
+## 実験
+Wander / Seek / Flee / Idle の切り替えと速度を試し、Idle時の表示速度を0にする（保存する速度とは別の派生値）。resetアクションを追加。reducerを直接呼んで元stateが変化していないことを確認。
+参考：[reducer](https://react.dev/learn/extracting-state-logic-into-a-reducer)、[useReducer](https://react.dev/reference/react/useReducer)

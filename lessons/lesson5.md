@@ -1,43 +1,33 @@
-# Lesson 5: コンテキストとカスタムフック
+# props・Context・カスタムHook
 
-このレッスンでは Context での状態共有と、カスタムフックでロジックを再利用する方法を学びます。
+## 状態をどこに置くか
+兄弟間で状態を共有するなら、まず共通の親にstateを置き、propsとコールバックを渡す（lifting state up）。C++で共有オブジェクトを参照するのとは違い、子は受け取った値を直接変更しません。
 
-学習ポイント:
-- `React.createContext` / `useContext`
-- カスタムフック（`useLocalStorage`）の作り方
-- テーマによるスタイル切替
 
-## スニペットA: コンテキストの作成/提供
 ```jsx
-const ThemeContext = React.createContext('light');
-
-<ThemeContext.Provider value={theme}>
-  {children}
-</ThemeContext.Provider>
-```
-
-## スニペットB: 取得と利用
-```jsx
-const theme = React.useContext(ThemeContext);
-```
-
-## スニペットC: カスタムフック
-```jsx
-function useLocalStorage(key, initialValue){
-  const [value, setValue] = React.useState(()=>{
-    const raw = localStorage.getItem(key);
-    return raw!=null? JSON.parse(raw) : initialValue;
-  });
-  React.useEffect(()=>{
-    localStorage.setItem(key, JSON.stringify(value));
-  },[key, value]);
-  return [value, setValue];
+function Parent() {
+  const [speed, setSpeed] = useState(2);
+  return <>
+    <Editor speed={speed} onChange={setSpeed} />
+    <Preview speed={speed} />
+  </>;
 }
 ```
 
-やってみよう:
-1. テーマを `light/dark/sepia` の3種類に拡張
-2. `useLocalStorage` を他の入力にも適用
-3. 子コンポーネントからもテーマを参照してスタイルを切替
+深いツリーの複数の子へ値を渡すならContextも使えます。Contextは必ずしもグローバル変数ではなく、最寄りのProviderの値。Providerが新しい値を提供すると購読している子が更新されます。
 
 
+```jsx
+const ThemeContext = createContext('light');
+<ThemeContext.Provider value={theme}><Card /></ThemeContext.Provider>
+// Card の内部: const theme = useContext(ThemeContext);
+```
+
+React 19では `<ThemeContext value={theme}>` も書けますが、教材は旧版と互換のProvider構文で統一。
+
+## カスタムHookは何を共有する？
+useLocalStorageのように状態を使う処理を関数に分離できます。普通の関数と違い、Hookはコンポーネント／別のHookのトップレベルから呼ぶ。2つのコンポーネントが同じHookを呼んでも自動的に同じstateを共有しない。共有するには親やContextが必要。localStorageは文字列のみで、JSONの変換には失敗する可能性があるのでtry/catchを用いる。
+
+## 実験
+テーマを切替え、カード2枚が同じテーマになること、各カードのローカルメモは独立していることを確認。Hookの戻り値にリセット関数を足す。Contextを使わずpropsで渡す場合も考えてみよう。
+参考：[状態の共有](https://react.dev/learn/sharing-state-between-components)、[Context](https://react.dev/learn/passing-data-deeply-with-context)、[カスタムHook](https://react.dev/learn/reusing-logic-with-custom-hooks)

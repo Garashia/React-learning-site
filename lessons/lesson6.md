@@ -1,33 +1,25 @@
-# Lesson 6: ルーティング入門（React Router）
+# ルーティングとURL
 
-このレッスンではページ遷移とURLパラメータを扱います。
+## URLとコンポーネントの切り替え
+サーバーでルートごとにHTMLを生成する方式と、単一HTMLからJSで画面を切り替えるSPAは異なります。React RouterはURLに合うコンポーネントを表示する別ライブラリ（React本体ではありません）。npm install react-router-dom が必要。
 
-学習ポイント:
-- `BrowserRouter` / `Routes` / `Route`
-- `Link` での遷移
-- `useParams` によるパラメータ取得
 
-## スニペットA: 基本構成
 ```jsx
-<BrowserRouter>
+<HashRouter>
+  <nav><Link to="/">一覧</Link><Link to="/agent/42">詳細</Link></nav>
   <Routes>
-    <Route path="/" element={<Home />} />
-    <Route path="/users/:id" element={<User />} />
+    <Route path="/" element={<List />} />
+    <Route path="/agent/:id" element={<Detail />} />
+    <Route path="*" element={<p>ページがありません</p>} />
   </Routes>
-</BrowserRouter>
+</HashRouter>
 ```
 
-## スニペットB: パラメータ
-```jsx
-function User(){
-  const { id } = useParams();
-  return <div>ユーザーID: {id}</div>;
-}
-```
+useParamsはURLの文字列パラメータを返すため、数値IDとは型を合わせて比較する。Linkは通常SPA内の遷移、a hrefは通常ブラウザのナビゲーション（外部サイトなど）。
 
-やってみよう:
-1. `/posts/:postId` を追加して詳細ページを作る
-2. 一覧から詳細へのリンクを表示
-3. 不正URLで404相当の画面を表示
+## HashRouterとBrowserRouter
+BrowserRouterは通常のURLを変更しますが、直接そのURLを開いた時にサーバーがindex.htmlを返す設定が必要です。GitHub Pages のような静的ホストでは HashRouter が扱いやすい場合があります。# 以降は通常サーバーに送られません（ルート用に利用）。この教材もHashRouterです。
 
-
+## 実験
+詳細と存在しないURLへのリンクを押し、戻る操作を試す。/agent/abc のときにエラーを表示するページを追加（ID検証）。外部リンクなら a を使用。
+参考：[React Router](https://reactrouter.com/)、[HashRouter](https://reactrouter.com/api/declarative-routers/HashRouter)

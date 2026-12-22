@@ -1,45 +1,41 @@
-# Lesson 1: useState でカウンターを作る
+# state と再レンダー：カウンター
 
-このレッスンでは `useState` とクリックイベントで基本のカウンターを実装します。
+## ローカル変数とstateは何が違う？
+普通の関数なら呼ぶたびにローカル変数は作り直されます。Reactのコンポーネントも関数ですが、Reactがツリー上の位置・型・keyに対応してstateを保持します。stateはそのレンダーのスナップショット。setCount は現在の変数に代入する関数ではなく、次のレンダーを要求する関数です。
 
-学習ポイント:
-- useState の宣言と更新（関数アップデート）
-- クリックイベントのハンドリング
-- state 変更による再レンダリング
 
-## スニペットA: state の宣言
 ```jsx
-const [count, setCount] = React.useState(0);
-```
-- `count`: 現在の状態値（読み取り専用）
-- `setCount`: 状態を更新する関数
-- 初期値 `0` は初回レンダリング時に一度だけ評価
-
-## スニペットB: イベントと更新
-```jsx
-<button onClick={() => setCount(c => c + 1)}>
-  Count: {count}
-</button>
-```
-- `onClick`: クリック時のコールバックを渡す
-- `setCount(c => c + 1)`: 関数アップデート。連続クリックや同一ティック内の複数更新でも正しく積み上がる
-- `{count}`: JSX 内で現在値を埋め込む
-
-## 全体像（最小）
-```jsx
-function Counter() {
-  const [count, setCount] = React.useState(0);
-  return (
-    <button onClick={() => setCount(c => c + 1)}>Count: {count}</button>
-  );
+const [count, setCount] = useState(0);
+function add() {
+  setCount(count + 1);
+  console.log(count); // このレンダーの古い値
 }
+return <button onClick={add}>{count}</button>;
 ```
 
-注意点:
-- 直接代入はダメ: `count++` や `count = count + 1` は UI に反映されない
-- 更新に前回値が必要な時は「関数アップデート」を使う
+クリック → handler → 更新要求 → Reactがコンポーネントを再実行（render） → 必要なDOM更新（commit）。レンダーと実際のDOM変更は同じ意味ではありません。
 
-やってみよう:
-1. 初期値を 10 に変更
-2. +1 と -1 の 2 ボタンに分割
-3. 10 の倍数で色を変更（`count % 10 === 0`）
+## +3 を予測する
+
+```js
+// count が 0 のレンダーで
+setCount(count + 1);
+setCount(count + 1);
+setCount(count + 1); // 1
+// 前の更新結果に依存する場合
+setCount(c => c + 1);
+setCount(c => c + 1);
+setCount(c => c + 1); // 3 増える
+```
+
+更新はキューに入り、Reactがまとめて処理することがあります。setterはPromiseではないため await setCount(...) でも現在のスナップショットは変わりません。イベントで直後に新しい値が必要なら next を計算して使う。
+
+## よくある罠
+- onClick={add()} はレンダー中に実行。onClick={add} は関数を渡す。
+- let count = 0 を増やしてもレンダー要求がなく、次のレンダーで初期化。
+- useState は条件分岐やループの中で呼ばない。Hookの呼び出し順を固定する。
+- 初期値は初回のstateに採用されるだけ。useState(expensive()) の式自体は再レンダーでも評価されるので、重い初期化は useState(() => expensive())。
+
+## 実験
+「値を3回」「関数で3回」「リセット」を押して差を確認。Console のログと表示が何を示すか説明。10の倍数で色を変える機能を追加（ヒント：count % 10 === 0）。
+参考：[State as a Snapshot](https://react.dev/learn/state-as-a-snapshot)、[更新のキュー](https://react.dev/learn/queueing-a-series-of-state-updates)、[実際の質問](https://stackoverflow.com/questions/56433875/react-usestate-doesnt-update-value-synchronously/56434013)
