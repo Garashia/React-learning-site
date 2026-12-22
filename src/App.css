@@ -161,3 +161,41 @@ progress::-moz-progress-bar{background:var(--accent);border-radius:8px}
 
 .stack-jumps{display:none}.doc-pane,.code-pane{scroll-margin-top:150px}
 @media(max-width:1200px){.stack-jumps{display:flex;gap:8px;margin:0 0 12px}.stack-jumps .btn{font-size:12px;min-height:36px}}
+
+
+/* Touch-first exercise controls. Desktop retains both panes. */
+.phone-work-switch,.phone-file-select{display:none}
+@media(max-width:600px){
+  .navbar-inner{min-height:var(--nav-height)}
+  .nav-links a{min-height:44px}
+  .intro-copy .primary{width:100%;min-height:48px}
+  .search input,.phone-file-select select{font-size:16px}
+  .filter-buttons button,.mobile-nav,.complete-button,.reset-button,.console-toggle,.stack-jumps .btn{min-height:44px}
+  .lesson-toolbar{padding:6px 0 8px}
+  .view-switch button{min-height:44px}
+  .lesson-sidebar nav a{min-height:44px;align-items:center;font-size:14px}
+  .markdown,.mode-both .markdown{font-size:16px;line-height:1.85}
+  .contents button{min-height:40px;font-size:14px}
+  .copy-btn{min-height:36px}
+  .practice-grid,.mode-both .practice-grid{padding:12px;display:block}
+  .phone-work-switch{display:flex;gap:6px;padding:12px 12px 0}
+  .phone-work-switch button{flex:1;min-height:46px;background:#f1f5ef;border:1px solid var(--line);border-radius:7px;color:var(--muted);font-weight:700;font-size:13px;padding:8px 5px}
+  .phone-work-switch button[aria-pressed=true]{background:var(--accent-dark);border-color:var(--accent-dark);color:white}
+  .phone-panel-code .practice-result,.phone-panel-result .practice-editor{display:none}
+  .phone-file-select{display:flex;gap:8px;align-items:center;font-size:12px;font-weight:650;color:var(--muted);margin:0 0 10px}
+  .phone-file-select select{flex:1;min-width:0;min-height:44px;border:1px solid #c7d5ce;border-radius:7px;background:white;color:var(--ink);padding:4px 10px}
+  .practice-editor .sp-tabs{display:none}
+  .practice-editor .cm-editor{font-size:16px}
+  .practice-editor .cm-content{font-size:16px}
+  .practice-grid .sp-layout,.practice-grid .sp-stack{max-width:100%}
+  .chapter-nav-link{min-height:64px}
+}
+@media(max-width:360px){
+  .navbar-inner{padding:0 9px;gap:5px}
+  .nav-links{gap:8px}
+  .brand{font-size:16px}
+  .intro-copy h1{font-size:30px}
+  .progress-groups>div{grid-template-columns:75px 1fr 25px;gap:7px}
+  .lesson-main{padding-left:9px;padding-right:9px}
+  .view-switch button{font-size:11px}
+}

@@ -2,7 +2,7 @@ import { render, screen, fireEvent } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import App from './App';
 import { listLessons, loadLessonBySlug } from './lessons/db';
-jest.mock('@codesandbox/sandpack-react',()=>({SandpackProvider:({children})=>children,SandpackLayout:({children})=>children,SandpackCodeEditor:()=> <textarea aria-label="テスト用コード"/>,SandpackPreview:()=>null,SandpackConsole:()=>null}));
+jest.mock('@codesandbox/sandpack-react',()=>({SandpackProvider:({children})=>children,SandpackLayout:({children})=>children,SandpackCodeEditor:()=> <textarea aria-label="テスト用コード"/>,SandpackPreview:()=>null,SandpackConsole:()=>null,useSandpack:()=>({sandpack:{activeFile:'/index.html',setActiveFile:jest.fn()}})}));
 jest.mock('./components/MarkdownView',()=>()=>null);
 test('15章とHTMLから始める導線', () => {
   render(<MemoryRouter><App /></MemoryRouter>);
@@ -52,5 +52,20 @@ test('表示を切り替えてもエディタの編集は保持され、進捗�
   fireEvent.click(screen.getByRole('button',{name:'学習済みにする'}));
   expect(JSON.parse(localStorage.getItem('react-course-progress-v2'))).toContain('web');
   localStorage.clear();
+  spy.mockRestore();
+});
+
+test('モバイル演習でコードと結果を切り替える',()=>{
+  const spy=jest.spyOn(window,'scrollTo').mockImplementation(()=>{});
+  render(<MemoryRouter initialEntries={['/lesson/web']}><App/></MemoryRouter>);
+  fireEvent.click(screen.getByRole('button',{name:'コード演習'}));
+  expect(screen.getByRole('combobox',{name:'ファイル'})).toHaveValue('/index.html');
+  const editor=screen.getByRole('textbox',{name:'テスト用コード'});
+  fireEvent.change(editor,{target:{value:'mobile edit'}});
+  fireEvent.click(screen.getByRole('button',{name:'実行結果・Console'}));
+  expect(screen.getByRole('button',{name:'実行結果・Console'})).toHaveAttribute('aria-pressed','true');
+  expect(document.querySelector('.practice-grid')).toHaveClass('phone-panel-result');
+  fireEvent.click(screen.getByRole('button',{name:'コード編集'}));
+  expect(editor).toHaveValue('mobile edit');
   spy.mockRestore();
 });

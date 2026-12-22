@@ -1,5 +1,5 @@
 import { Link, useParams } from 'react-router-dom';
-import { SandpackProvider, SandpackLayout, SandpackCodeEditor, SandpackPreview, SandpackConsole } from '@codesandbox/sandpack-react';
+import { SandpackProvider, SandpackLayout, SandpackCodeEditor, SandpackPreview, SandpackConsole, useSandpack } from '@codesandbox/sandpack-react';
 import { useEffect, useRef, useState } from 'react';
 import { listLessons, loadLessonBySlug } from '../lessons/db';
 import { readProgress, writeProgress, writeLast } from '../lessons/progress';
@@ -15,14 +15,23 @@ function CourseNavigation({lesson,done}) {
   </nav>;
 }
 
-function Practice({lesson,revision}) {
+function PracticePanels({lesson}) {
+  const [panel,setPanel]=useState('code');
   const [consoleOpen,setConsoleOpen]=useState(false);
-  return <SandpackProvider key={revision} theme="dark" template={lesson.template} files={lesson.sandboxFiles}
-    customSetup={lesson.template==='react'?{dependencies:{react:'19.2.0','react-dom':'19.2.0',...(lesson.slug==='lesson6'?{'react-router-dom':'^7.9.5'}:{})}}:undefined}
-    options={{activeFile:lesson.slug==='web'?'/index.html':lesson.template==='vanilla'?'/index.js':'/App.js',visibleFiles:Object.keys(lesson.sandboxFiles),autorun:true,initMode:'immediate'}}>
-    <div className="practice-grid">
+  const {sandpack}=useSandpack();
+  return <>
+    <div className="phone-work-switch" role="group" aria-label="演習の表示">
+      <button aria-pressed={panel==='code'} onClick={()=>setPanel('code')}>コード編集</button>
+      <button aria-pressed={panel==='result'} onClick={()=>setPanel('result')}>実行結果・Console</button>
+    </div>
+    <div className={'practice-grid phone-panel-'+panel}>
       <section className="practice-editor">
         <h3 className="work-label">コード <span>編集できます</span></h3>
+        <label className="phone-file-select">ファイル
+          <select value={sandpack.activeFile} onChange={e=>sandpack.setActiveFile(e.target.value)}>
+            {Object.keys(lesson.sandboxFiles).map(file=><option key={file} value={file}>{file}</option>)}
+          </select>
+        </label>
         <SandpackLayout><SandpackCodeEditor showTabs showLineNumbers showInlineErrors wrapContent style={{height:360}} /></SandpackLayout>
       </section>
       <section className="practice-result">
@@ -32,6 +41,14 @@ function Practice({lesson,revision}) {
         <div hidden={!consoleOpen}><SandpackLayout><SandpackConsole style={{height:160}} /></SandpackLayout></div>
       </section>
     </div>
+  </>;
+}
+
+function Practice({lesson,revision}) {
+  return <SandpackProvider key={revision} theme="dark" template={lesson.template} files={lesson.sandboxFiles}
+    customSetup={lesson.template==='react'?{dependencies:{react:'19.2.0','react-dom':'19.2.0',...(lesson.slug==='lesson6'?{'react-router-dom':'^7.9.5'}:{})}}:undefined}
+    options={{activeFile:lesson.slug==='web'?'/index.html':lesson.template==='vanilla'?'/index.js':'/App.js',visibleFiles:Object.keys(lesson.sandboxFiles),autorun:true,initMode:'immediate'}}>
+    <PracticePanels lesson={lesson}/>
   </SandpackProvider>;
 }
 
@@ -87,7 +104,7 @@ function LessonContent({lesson}) {
       <div className={'workspace mode-'+mode}>
         <section id="lesson-reading" className="pane doc-pane" hidden={mode==='practice'} aria-label="解説"><MarkdownView src={lesson.markdownUrl} hideFirstHeading showContents/></section>
         <section id="lesson-practice" className="pane code-pane" hidden={mode==='read'} aria-label="コード演習">
-          <div className="editor-head"><div><h2>実践エディタ</h2><p>ファイルタブで HTML・JS などを切り替えます。</p></div><button className="btn reset-button" onClick={()=>{if(window.confirm('編集した演習コードを初期状態に戻しますか？'))setRevision(v=>v+1);}}>初期化</button></div>
+          <div className="editor-head"><div><h2>実践エディタ</h2><p>ファイルを選び、コードを書き換えて実行結果を確認します。</p></div><button className="btn reset-button" onClick={()=>{if(window.confirm('編集した演習コードを初期状態に戻しますか？'))setRevision(v=>v+1);}}>初期化</button></div>
           {practiceReady&&<Practice key={revision} lesson={lesson} revision={revision}/>}
           <p className="editor-note">表示切替では編集内容を保持します。章を移動・再読み込み・初期化すると元に戻ります。</p>
         </section>
