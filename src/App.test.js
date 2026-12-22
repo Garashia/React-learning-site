@@ -2,7 +2,7 @@ import { render, screen, fireEvent } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import App from './App';
 import { listLessons, loadLessonBySlug } from './lessons/db';
-jest.mock('@codesandbox/sandpack-react',()=>({SandpackProvider:({children})=>children,SandpackLayout:({children})=>children,SandpackCodeEditor:()=> <textarea aria-label="テスト用コード"/>,SandpackPreview:()=>null,SandpackConsole:()=>null,useSandpack:()=>({sandpack:{activeFile:'/index.html',setActiveFile:jest.fn()}})}));
+jest.mock('@codesandbox/sandpack-react',()=>({SandpackProvider:({children,template})=><div data-testid="sandpack-provider" data-template={template}>{children}</div>,SandpackLayout:({children})=>children,SandpackCodeEditor:()=> <textarea aria-label="テスト用コード"/>,SandpackPreview:()=>null,SandpackConsole:()=>null,useSandpack:()=>({sandpack:{activeFile:'/index.html',setActiveFile:jest.fn()}})}));
 jest.mock('./components/MarkdownView',()=>()=>null);
 test('15章とHTMLから始める導線', () => {
   render(<MemoryRouter><App /></MemoryRouter>);
@@ -60,6 +60,7 @@ test('モバイル演習でコードと結果を切り替える',()=>{
   render(<MemoryRouter initialEntries={['/lesson/web']}><App/></MemoryRouter>);
   fireEvent.click(screen.getByRole('button',{name:'コード演習'}));
   expect(screen.getByRole('combobox',{name:'ファイル'})).toHaveValue('/index.html');
+  expect(screen.getByTestId('sandpack-provider')).toHaveAttribute('data-template','static');
   const editor=screen.getByRole('textbox',{name:'テスト用コード'});
   fireEvent.change(editor,{target:{value:'mobile edit'}});
   fireEvent.click(screen.getByRole('button',{name:'実行結果・Console'}));

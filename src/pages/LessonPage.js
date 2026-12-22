@@ -45,7 +45,7 @@ function PracticePanels({lesson}) {
 }
 
 function Practice({lesson,revision}) {
-  return <SandpackProvider key={revision} theme="dark" template={lesson.template} files={lesson.sandboxFiles}
+  return <SandpackProvider key={revision} theme="dark" template={lesson.template==='vanilla'?'static':lesson.template} files={lesson.sandboxFiles}
     customSetup={lesson.template==='react'?{dependencies:{react:'19.2.0','react-dom':'19.2.0',...(lesson.slug==='lesson6'?{'react-router-dom':'^7.9.5'}:{})}}:undefined}
     options={{activeFile:lesson.slug==='web'?'/index.html':lesson.template==='vanilla'?'/index.js':'/App.js',visibleFiles:Object.keys(lesson.sandboxFiles),autorun:true,initMode:'immediate'}}>
     <PracticePanels lesson={lesson}/>
