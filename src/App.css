@@ -208,3 +208,10 @@ progress::-moz-progress-bar{background:var(--accent);border-radius:8px}
 .answer-body{padding:12px 17px 16px;border-top:1px solid #c9d9ce}
 .answer-body>p:first-child{margin-top:0}
 .answer-body>*:last-child{margin-bottom:0}
+
+.release-banner{position:fixed;z-index:30;bottom:16px;left:50%;transform:translateX(-50%);width:min(640px,calc(100% - 24px));display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;background:white;color:var(--ink);border:1px solid var(--line);border-radius:12px;box-shadow:0 4px 24px #183e3429;font-size:13px}
+.release-banner .primary{white-space:nowrap;min-height:44px}
+.release-footer{max-width:1240px;margin:auto;display:flex;justify-content:space-between;gap:16px;padding:10px 36px 22px;font-size:12px;color:var(--muted)}
+.release-footer code{font-size:inherit}
+.release-footer a{font-weight:650;min-height:44px;display:inline-flex;align-items:center}
+@media(max-width:600px){.release-banner{align-items:stretch;flex-direction:column}.release-banner .primary{width:100%}.release-footer{padding:8px 15px 16px;align-items:center}}

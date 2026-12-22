@@ -5,6 +5,7 @@ import Home from './pages/Home';
 import LessonPage from './pages/LessonPage';
 import NavBar from './components/NavBar';
 import MarkdownView from './components/MarkdownView';
+import ReleaseStatus from './components/ReleaseStatus';
 
 function ScrollReset() {
   const { pathname } = useLocation();
@@ -17,6 +18,6 @@ function App() {
     <Route path="/lesson/:lessonId" element={<LessonPage />} />
     <Route path="/research" element={<main className="container research"><MarkdownView src="/lessons/research.md" /></main>} />
     <Route path="*" element={<main className="container"><h1>ページが見つかりません</h1><Link to="/">一覧へ</Link></main>} />
-  </Routes></>;
+  </Routes><ReleaseStatus /></>;
 }
 export default App;

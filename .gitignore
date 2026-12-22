@@ -11,6 +11,10 @@
 # production
 /build
 
+# generated from tracked lesson and application sources
+/src/generated/
+/public/course-version.json
+
 # misc
 .DS_Store
 .env.local

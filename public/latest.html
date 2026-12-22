@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="ja">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>最新版を開く | React 入門</title></head>
+<body>
+<p>最新版を開いています…</p>
+<script>
+  // A cached copy of this page still produces a fresh URL each time.
+  const target = new URL('./', window.location.href);
+  target.searchParams.set('v', String(Date.now()));
+  target.hash = window.location.hash;
+  window.location.replace(target.href);
+</script>
+<noscript><p><a href="./">カリキュラムを開く</a>（JavaScript を有効にしてください）</p></noscript>
+</body>
+</html>

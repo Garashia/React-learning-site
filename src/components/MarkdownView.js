@@ -1,21 +1,12 @@
-import { Children, useEffect, useState } from 'react';
+import { Children, useState } from 'react';
+import { getLessonMarkdown } from '../lessons/courseRelease';
 import AnswerDisclosure from './AnswerDisclosure';
 import ReactMarkdown from 'react-markdown';
 
 export default function MarkdownView({src,hideFirstHeading=false,showContents=false}) {
-  const [content,setContent] = useState(null);
-  const [error,setError] = useState(false);
-  useEffect(()=>{
-    const controller = new AbortController();
-    let active = true;
-    fetch(process.env.PUBLIC_URL+src,{signal:controller.signal})
-      .then(r=>{if(!r.ok)throw Error(r.status);return r.text();})
-      .then(t=>{if(active){setContent(hideFirstHeading?t.replace(/^# .*\r?\n/,''):t);setError(false);}})
-      .catch(e=>{if(active&&e.name!=='AbortError')setError(true);});
-    return ()=>{active=false;controller.abort();};
-  },[src,hideFirstHeading]);
-  if(error)return <p className="markdown">解説を読み込めませんでした。ページを再読み込みしてください。</p>;
-  if(content===null)return <p className="markdown" role="status">解説を読み込み中…</p>;
+  const markdown=getLessonMarkdown(src);
+  if(markdown===null)return <p className="markdown">解説が見つかりませんでした。</p>;
+  const content=hideFirstHeading?markdown.replace(/^# .*\r?\n/,''):markdown;
   let inFence=false;
   const headings=content.split(/\r?\n/).flatMap((line,i)=>{
     if(/^\s*(```|~~~)/.test(line)){inFence=!inFence;return [];}

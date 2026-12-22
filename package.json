@@ -22,7 +22,10 @@
     "predeploy": "npm run build",
     "deploy": "gh-pages -d build",
     "test": "react-scripts test",
-    "eject": "react-scripts eject"
+    "eject": "react-scripts eject",
+    "prestart": "node scripts/prepare-course.cjs",
+    "prebuild": "node scripts/prepare-course.cjs",
+    "pretest": "node scripts/prepare-course.cjs"
   },
   "eslintConfig": {
     "extends": [
