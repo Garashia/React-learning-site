@@ -1,53 +1,37 @@
-# Lesson 2: フォーム入力と制御コンポーネント
+# イベント・フォーム・入力値
 
-このレッスンでは input の値を state で管理し、入力値を表示・送信する基本を学びます。
+## イベントからデータへ
+C++のGUIのシグナルやコールバックに似ています。ブラウザの input は文字列を返し、Reactの制御コンポーネントでは state を value に渡し、onChangeでstateを更新します。
 
-学習ポイント:
-- 制御コンポーネント（value/onChange）
-- フォーム送信と e.preventDefault()
-- 提出結果の表示
 
-## スニペットA: 入力値のバインド
 ```jsx
-const [email, setEmail] = React.useState("");
-<input value={email} onChange={e => setEmail(e.target.value)} />
+const [speed, setSpeed] = useState('');
+<input type="number" value={speed}
+  onChange={e => setSpeed(e.target.value)} />
 ```
-- `value={email}`: UI を状態で駆動（単方向データフロー）
-- `onChange`: 文字入力のたびに状態を更新
 
-## スニペットB: 送信イベント
-```jsx
-const onSubmit = (e) => {
+type="number" でも value は文字列。編集中は空欄を許し、送信時に Number(speed) と Number.isFinite で検証します。空文字の Number は0なので先に trim で確認。
+
+## 送信の意味
+
+```js
+function submit(e) {
   e.preventDefault();
-  // 検証や送信処理
-};
-<form onSubmit={onSubmit}>...</form>
-```
-- `e.preventDefault()`: デフォルトのページ遷移を抑止
-- 送信時のみ検証/API 呼び出しをまとめられる
-
-## 全体像（最小）
-```jsx
-function LoginForm() {
-  const [email, setEmail] = React.useState("");
-  const onSubmit = (e) => {
-    e.preventDefault();
-    alert(email);
-  };
-  return (
-    <form onSubmit={onSubmit}>
-      <input value={email} onChange={e => setEmail(e.target.value)} />
-      <button>Login</button>
-    </form>
-  );
+  if (!speed.trim()) return;
+  const n = Number(speed);
+  if (!Number.isFinite(n) || n < 0) return;
+  setSaved(n);
 }
 ```
 
-注意点:
-- uncontrolled（`defaultValue`）と混在させない。基本はどちらかに統一
-- バリデーションは「入力中に即時」か「送信時」のどちらかに方針決め
+HTMLのformは既定で送信・ページ遷移します。JSで処理するなら preventDefault。フォームで送信以外のボタンは type="button" と明示する。label は入力欄を識別できるように結びます。
 
-やってみよう:
-1. 入力検証（メール形式の簡単チェック）
-2. 送信後にフォームをリセット
-3. パスワードの表示/非表示切替ボタンを追加
+## つまずき
+- value だけ渡すと入力が変わらない。onChange と対で使う。
+- defaultValue は非制御の初期値。value と途中で混在させない（undefined → 文字列警告）。
+- setSaved の後に saved を読んでも旧値。送信時に計算した n を使う。
+- 数値の + と文字列の結合、チェックボックスは value ではなく checked。
+
+## 実験
+空欄、負数、0、正の小数で送信。上限10を追加し、送信後に入力をクリアする（setSpeed('')）。Enterキーで送信できることも確かめる。
+参考：[React input](https://react.dev/reference/react-dom/components/input)、[フォーム](https://react.dev/reference/react-dom/components/form)

@@ -1,14 +1,2 @@
-import { lesson1 } from './lesson1';
-import { lesson2 } from './lesson2';
-
-const lessons = {
-  lesson1,
-  lesson2,
-};
-
-export function getLesson(id) {
-  return lessons[id];
-}
-
-
-
+import { loadLessonBySlug } from './db';
+export function getLesson(id) { return loadLessonBySlug(id); }

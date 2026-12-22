@@ -1,70 +1,17 @@
 export const lesson4 = {
-  id: 'lesson4',
-  title: 'リストと key / 条件分岐',
-  description: '配列の描画と key、条件表示の基本パターンを学びます。',
-  files: {
-    '/App.js': {
-      code: `import React from 'react';
-
-export default function App() {
-  return (
-    <div style={{ fontFamily: 'sans-serif', padding: 16 }}>
-      <h1>Lesson 4: リストと条件</h1>
-      <TodoApp />
-    </div>
-  );
-}
-
-function TodoApp() {
-  const [text, setText] = React.useState('');
-  const [items, setItems] = React.useState([
-    { id: 1, title: '牛乳を買う', done: false },
-    { id: 2, title: 'メール返信', done: true },
-  ]);
-  const add = (e) => {
-    e.preventDefault();
-    if (!text.trim()) return;
-    setItems(list => [...list, { id: Date.now(), title: text.trim(), done: false }]);
-    setText('');
-  };
-  const toggle = (id) => setItems(list => list.map(it => it.id===id? { ...it, done: !it.done } : it));
-
-  const hasDone = items.some(it => it.done);
-
-  return (
-    <div>
-      <form onSubmit={add} style={{ display:'flex', gap:8 }}>
-        <input value={text} onChange={e=>setText(e.target.value)} placeholder="やること" />
-        <button>追加</button>
-      </form>
-      <ul>
-        {items.map(it => (
-          <li key={it.id}>
-            <label style={{ textDecoration: it.done ? 'line-through' : 'none' }}>
-              <input type="checkbox" checked={it.done} onChange={()=>toggle(it.id)} /> {it.title}
-            </label>
-          </li>
-        ))}
-      </ul>
-      {hasDone ? <p>完了した項目があります。</p> : <p>まだ完了はありません。</p>}
-    </div>
-  );
-}
-`
+  "files": {
+    "/App.js": {
+      "code": "import React, { useState } from 'react';\nexport default function App() {\n  const [items, setItems] = useState([{id:'a',title:'Seek',done:false},{id:'b',title:'Wander',done:true}]);\n  const [text, setText] = useState('');\n  const [onlyOpen, setOnlyOpen] = useState(false);\n  function add(e) {\n    e.preventDefault();\n    if (!text.trim()) return;\n    const item = { id: crypto.randomUUID(), title: text.trim(), done: false };\n    setItems(prev => [...prev, item]);\n    setText('');\n  }\n  const toggle = id => setItems(prev => prev.map(x => x.id === id ? {...x,done:!x.done} : x));\n  const remove = id => setItems(prev => prev.filter(x => x.id !== id));\n  const visible = onlyOpen ? items.filter(x => !x.done) : items;\n  return <>\n    <h1>行動リスト</h1>\n    <form onSubmit={add}><label>名前 <input value={text} onChange={e => setText(e.target.value)} /></label><button>追加</button></form>\n    <label><input type=\"checkbox\" checked={onlyOpen} onChange={e => setOnlyOpen(e.target.checked)} />未完了のみ</label>\n    <p>未完了: {items.filter(x => !x.done).length}件</p>\n    <ul>{visible.map(x => <li key={x.id}>\n      <label><input type=\"checkbox\" checked={x.done} onChange={() => toggle(x.id)} />{x.title}</label>\n      <input aria-label={x.title + 'の一時メモ'} defaultValue=\"\" placeholder=\"一時メモ\" />\n      <button onClick={() => remove(x.id)}>削除</button>\n    </li>)}</ul>\n  </>;\n}"
     },
-    '/index.js': { code: `import React from 'react';
-import { createRoot } from 'react-dom/client';
-import App from './App';
-const root = createRoot(document.getElementById('root'));
-root.render(<App />);
-` },
-    '/index.html': { code: `<!DOCTYPE html>
-<html><head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Lesson 4</title></head><body><div id="root"></div></body></html>` }
+    "/index.js": {
+      "code": "import React from 'react';\nimport { createRoot } from 'react-dom/client';\nimport App from './App';\nimport './styles.css';\ncreateRoot(document.getElementById('root')).render(<React.StrictMode><App /></React.StrictMode>);"
+    },
+    "/public/index.html": {
+      "code": "<!doctype html>\n<html lang=\"ja\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>演習</title></head><body><div id=\"root\"></div></body></html>"
+    },
+    "/styles.css": {
+      "code": "body { font: 16px/1.7 system-ui, sans-serif; padding: 16px; color: #213047; } button,input,select { font: inherit; margin: 4px; } button { cursor: pointer; } pre { white-space: pre-wrap; }"
+    }
   }
 };
-
-
-
-
-
+export default lesson4;

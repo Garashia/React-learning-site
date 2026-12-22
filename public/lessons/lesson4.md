@@ -1,32 +1,37 @@
-# Lesson 4: リストと key / 条件分岐
+# 配列・key・イミュータブル更新
 
-このレッスンでは配列の描画、`key` の重要性、条件表示を学びます。
+## 配列を画面にする
+Pythonのリスト内包表記のように map で要素を作ります。key は表示順ではなく、同じ項目を識別する安定したID。keyは子のpropsとして渡らないので、必要なら id も明示的に渡します。
 
-学習ポイント:
-- `array.map` と `key`（安定した一意ID）
-- チェックで状態を更新（イミュータブル更新）
-- 条件分岐（`? :` や `&&`）
 
-## スニペットA: リスト描画
 ```jsx
-<ul>
-  {items.map(it => (
-    <li key={it.id}>{it.title}</li>
-  ))}
-</ul>
+{agents.map(a => <li key={a.id}>{a.name}</li>)}
 ```
-- `key` は並べ替え/削除で差分の基準。
 
-## スニペットB: 条件分岐
+配列の添字を key にすると、削除や並べ替え時に別の項目の入力欄やstateが残る場合があります。Math.random()をレンダーごとにkeyにするのもNG。IDは追加イベントで生成し保存する。
+
+## C++ / Python の破壊的更新と異なる点
+
+```js
+// 悪い例: 同じオブジェクトを変更
+items[0].done = true;
+setItems(items);
+// 良い例: 変更した道筋に沿ってコピー
+setItems(prev => prev.map(item =>
+  item.id === id ? { ...item, done: !item.done } : item));
+```
+
+Reactは同一性の比較を使うため、同じ参照をsetterに渡すだけでは更新がスキップされ得ます。push / sort は元配列を変更。追加は [...prev, item]、削除は filter、ソートは [...prev].sort(...)。スプレッドは浅いコピーなので入れ子も必要な階層をコピーする。
+
+## 条件表示と派生値
+
 ```jsx
-{hasDone ? <p>完了した項目があります。</p> : <p>まだ完了はありません。</p>}
+const remaining = items.filter(x => !x.done).length;
+return <p>{remaining > 0 ? remaining + '件' : '完了'}</p>;
 ```
-- 真偽でUIを出し分け。
 
-やってみよう:
-1. 入力が空白だけの場合は追加しない
-2. 完了のみ/未完了のみのフィルターを追加
-3. タイトルの編集機能を追加（入力→Enterで保存）
+0 && <Component /> は 0 を描画し得るため items.length > 0 && ... と書く。remaining は items から計算できるので別のstateやEffectにしない。
 
-
-
+## 実験
+追加・完了・削除・フィルターを試す。keyを一時的にindexに変え、先頭を消す（入力のある子で差を調べる）。元に戻したら並べ替えを追加する。ヒント：setItems(prev => [...prev].reverse())。
+参考：[リスト](https://react.dev/learn/rendering-lists)、[配列更新](https://react.dev/learn/updating-arrays-in-state)、[オブジェクト更新](https://react.dev/learn/updating-objects-in-state)
