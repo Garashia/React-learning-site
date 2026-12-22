@@ -32,7 +32,9 @@ return <p>{remaining > 0 ? remaining + '件' : '完了'}</p>;
 
 0 && <Component /> は 0 を描画し得るため items.length > 0 && ... と書く。remaining は items から計算できるので別のstateやEffectにしない。
 
-## 実験
+## 発展・追加実験
+コード演習タブの課題を終えた後、次の実験にも挑戦できます。
+
 追加・完了・削除・フィルターを試す。keyを一時的にindexに変え、先頭を消す（入力のある子で差を調べる）。元に戻したら並べ替えを追加する。
 
 > [!ANSWER]

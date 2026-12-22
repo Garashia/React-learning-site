@@ -4,6 +4,8 @@ import { useEffect, useRef, useState } from 'react';
 import { listLessons, loadLessonBySlug } from '../lessons/db';
 import { readProgress, writeProgress, writeLast } from '../lessons/progress';
 import MarkdownView from '../components/MarkdownView';
+import ExerciseGuide from '../components/ExerciseGuide';
+import { exercises } from '../lessons/exercises';
 
 const all = listLessons();
 const groups = [...new Set(all.map(x=>x.group))];
@@ -19,13 +21,21 @@ function PracticePanels({lesson}) {
   const [panel,setPanel]=useState('code');
   const [consoleOpen,setConsoleOpen]=useState(false);
   const {sandpack}=useSandpack();
-  return <>
+  const editorRef=useRef(null);
+  const resultRef=useRef(null);
+  const guideRef=useRef(null);
+  function jumpTo(next,file) {
+    if(file)sandpack.setActiveFile(file);
+    setPanel(next);
+    requestAnimationFrame(()=> (next==='code'?editorRef:resultRef).current?.scrollIntoView?.({block:'start'}));
+  }
+  return <ExerciseGuide guideRef={guideRef} exercise={exercises[lesson.slug]} onOpenFile={file=>jumpTo('code',file)} onShowResult={()=>jumpTo('result')}>
     <div className="phone-work-switch" role="group" aria-label="演習の表示">
       <button aria-pressed={panel==='code'} onClick={()=>setPanel('code')}>コード編集</button>
       <button aria-pressed={panel==='result'} onClick={()=>setPanel('result')}>実行結果・Console</button>
     </div>
     <div className={'practice-grid phone-panel-'+panel}>
-      <section className="practice-editor">
+      <section className="practice-editor" ref={editorRef}>
         <h3 className="work-label">コード <span>編集できます</span></h3>
         <label className="phone-file-select">ファイル
           <select value={sandpack.activeFile} onChange={e=>sandpack.setActiveFile(e.target.value)}>
@@ -34,20 +44,21 @@ function PracticePanels({lesson}) {
         </label>
         <SandpackLayout><SandpackCodeEditor showTabs showLineNumbers showInlineErrors wrapContent style={{height:360}} /></SandpackLayout>
       </section>
-      <section className="practice-result">
+      <section className="practice-result" ref={resultRef}>
         <h3 className="work-label">実行結果 <span>自動更新</span></h3>
         <SandpackLayout><SandpackPreview showNavigator={false} showOpenInCodeSandbox={false} style={{height:280}} /></SandpackLayout>
         <button className="console-toggle" aria-expanded={consoleOpen} onClick={()=>setConsoleOpen(v=>!v)}>Console <span>{consoleOpen?'−':'+'}</span></button>
         <div hidden={!consoleOpen}><SandpackLayout><SandpackConsole style={{height:160}} /></SandpackLayout></div>
       </section>
     </div>
-  </>;
+    <div className="exercise-return"><button className="btn" onClick={()=>guideRef.current?.scrollIntoView?.({block:'start'})}>↑ 課題の指示へ戻る</button></div>
+  </ExerciseGuide>;
 }
 
 function Practice({lesson,revision}) {
   return <SandpackProvider key={revision} theme="dark" template={lesson.template==='vanilla'?'static':lesson.template} files={lesson.sandboxFiles}
     customSetup={lesson.template==='react'?{dependencies:{react:'19.2.0','react-dom':'19.2.0',...(lesson.slug==='lesson6'?{'react-router-dom':'^7.9.5'}:{})}}:undefined}
-    options={{activeFile:lesson.slug==='web'?'/index.html':lesson.template==='vanilla'?'/index.js':'/App.js',visibleFiles:Object.keys(lesson.sandboxFiles),autorun:true,initMode:'immediate'}}>
+    options={{activeFile:exercises[lesson.slug].file,visibleFiles:Object.keys(lesson.sandboxFiles),autorun:true,initMode:'immediate'}}>
     <PracticePanels lesson={lesson}/>
   </SandpackProvider>;
 }
@@ -100,11 +111,12 @@ function LessonContent({lesson}) {
         </div>
         <span className="view-hint">{mode==='both'?'解説とコードを見比べる':mode==='practice'?'コード・実行結果・Console':'章の内容を理解する'}</span>
       </div>
+      {mode==='read'&&<section className="exercise-start"><div><p className="exercise-kicker">この章で作るもの・試すこと</p><h2>{exercises[lesson.slug].title}</h2><p>{exercises[lesson.slug].why}</p></div><button className="btn primary" onClick={()=>changeMode('practice')}>コード演習を始める →</button></section>}
       {mode==='both'&&<div className="stack-jumps"><button className="btn" onClick={()=>document.getElementById('lesson-reading')?.scrollIntoView()}>解説へ ↑</button><button className="btn" onClick={()=>document.getElementById('lesson-practice')?.scrollIntoView()}>演習へ ↓</button></div>}
       <div className={'workspace mode-'+mode}>
         <section id="lesson-reading" className="pane doc-pane" hidden={mode==='practice'} aria-label="解説"><MarkdownView src={lesson.markdownUrl} hideFirstHeading showContents/></section>
         <section id="lesson-practice" className="pane code-pane" hidden={mode==='read'} aria-label="コード演習">
-          <div className="editor-head"><div><h2>実践エディタ</h2><p>ファイルを選び、コードを書き換えて実行結果を確認します。</p></div><button className="btn reset-button" onClick={()=>{if(window.confirm('編集した演習コードを初期状態に戻しますか？'))setRevision(v=>v+1);}}>初期化</button></div>
+          <div className="editor-head"><div><h2>コード演習</h2><p>変更前の動作 → 編集 → 実行結果で確認</p></div><button className="btn reset-button" onClick={()=>{if(window.confirm('編集した演習コードを初期状態に戻しますか？'))setRevision(v=>v+1);}}>初期化</button></div>
           {practiceReady&&<Practice key={revision} lesson={lesson} revision={revision}/>}
           <p className="editor-note">表示切替では編集内容を保持します。章を移動・再読み込み・初期化すると元に戻ります。</p>
         </section>

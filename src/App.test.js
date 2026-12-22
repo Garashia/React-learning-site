@@ -2,7 +2,8 @@ import { render, screen, fireEvent } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import App from './App';
 import { listLessons, loadLessonBySlug } from './lessons/db';
-jest.mock('@codesandbox/sandpack-react',()=>({SandpackProvider:({children,template})=><div data-testid="sandpack-provider" data-template={template}>{children}</div>,SandpackLayout:({children})=>children,SandpackCodeEditor:()=> <textarea aria-label="テスト用コード"/>,SandpackPreview:()=>null,SandpackConsole:()=>null,useSandpack:()=>({sandpack:{activeFile:'/index.html',setActiveFile:jest.fn()}})}));
+import { exercises } from './lessons/exercises';
+jest.mock('@codesandbox/sandpack-react',()=>({SandpackProvider:({children,template})=><div data-testid="sandpack-provider" data-template={template}>{children}</div>,SandpackLayout:({children})=>children,SandpackCodeEditor:()=> <textarea aria-label="テスト用コード"/>,SandpackPreview:()=>null,SandpackConsole:()=>null,useSandpack:()=>({sandpack:{activeFile:'/index.js',setActiveFile:jest.fn()}})}));
 jest.mock('./components/MarkdownView',()=>()=>null);
 test('15章とHTMLから始める導線', () => {
   render(<MemoryRouter><App /></MemoryRouter>);
@@ -59,7 +60,7 @@ test('モバイル演習でコードと結果を切り替える',()=>{
   const spy=jest.spyOn(window,'scrollTo').mockImplementation(()=>{});
   render(<MemoryRouter initialEntries={['/lesson/web']}><App/></MemoryRouter>);
   fireEvent.click(screen.getByRole('button',{name:'コード演習'}));
-  expect(screen.getByRole('combobox',{name:'ファイル'})).toHaveValue('/index.html');
+  expect(screen.getByRole('combobox',{name:'ファイル'})).toHaveValue('/index.js');
   expect(screen.getByTestId('sandpack-provider')).toHaveAttribute('data-template','static');
   const editor=screen.getByRole('textbox',{name:'テスト用コード'});
   fireEvent.change(editor,{target:{value:'mobile edit'}});
@@ -68,5 +69,35 @@ test('モバイル演習でコードと結果を切り替える',()=>{
   expect(document.querySelector('.practice-grid')).toHaveClass('phone-panel-result');
   fireEvent.click(screen.getByRole('button',{name:'コード編集'}));
   expect(editor).toHaveValue('mobile edit');
+  spy.mockRestore();
+});
+
+test('全章の課題が実際の初期ファイルと編集箇所に対応する',()=>{
+  expect(Object.keys(exercises)).toHaveLength(listLessons().length);
+  for(const {slug} of listLessons()){
+    const exercise=exercises[slug];
+    expect(loadLessonBySlug(slug).sandboxFiles[exercise.file].code).toContain(exercise.anchor);
+    expect(exercise.steps.length).toBeGreaterThanOrEqual(2);
+    expect(exercise.checks.length).toBeGreaterThanOrEqual(2);
+    expect(exercise.solution).toBeTruthy();
+  }
+});
+test('課題の導線、確認チェックと非表示のヒント・解答',()=>{
+  const spy=jest.spyOn(window,'scrollTo').mockImplementation(()=>{});
+  render(<MemoryRouter initialEntries={['/lesson/web']}><App/></MemoryRouter>);
+  fireEvent.click(screen.getByRole('button',{name:/コード演習を始める/}));
+  expect(screen.getByRole('heading',{name:'クリックするたびに2ずつ増えるカウンターを作る'})).toBeVisible();
+  expect(screen.getByText('count += 2;')).not.toBeVisible();
+  expect(screen.getByText(exercises.web.hint).closest('details')).not.toHaveAttribute('open');
+  fireEvent.click(screen.getByRole('button',{name:/実行結果を確認する/}));
+  expect(document.querySelector('.practice-grid')).toHaveClass('phone-panel-result');
+  fireEvent.click(screen.getByRole('button',{name:/編集するファイルを開く/}));
+  expect(document.querySelector('.practice-grid')).toHaveClass('phone-panel-code');
+  for(const check of exercises.web.checks) fireEvent.click(screen.getByRole('checkbox',{name:check}));
+  expect(screen.getByText(/すべての確認項目にチェック/)).toBeVisible();
+  fireEvent.click(screen.getByRole('button',{name:'解答を見る'}));
+  expect(screen.getByText('count += 2;')).toBeVisible();
+  fireEvent.click(screen.getByRole('button',{name:'解答を隠す'}));
+  expect(screen.getByText('count += 2;')).not.toBeVisible();
   spy.mockRestore();
 });

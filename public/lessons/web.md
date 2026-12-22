@@ -66,7 +66,9 @@ python -m http.server 8000
 
 ブラウザで http://localhost:8000 を開く。file:// で直接開くと、モジュールや fetch はオリジン制限などで失敗し得ます。Node.js はこの例には不要です。ブラウザの Console で例外、Network で HTML/JS の取得結果（404、MIMEなど）、Elements で DOM を確認できます。
 
-## つまずき実験
+## 発展・つまずき実験
+コード演習タブの課題を終えた後、次の実験にも挑戦できます。
+
 
 - id を output から result に変えると何が起きるか。querySelector が null になる理由を説明して戻す。
 - スクリプトのパスを間違え、エラー箇所を Network で探す。
